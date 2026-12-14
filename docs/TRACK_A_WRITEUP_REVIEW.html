@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>NexusAI - Track A write-up (review draft)</title>
+<style>
+@page { size: A4; margin: 10mm 14mm; }
+* { box-sizing: border-box; } body { margin: 0; color: #182434; font: 10.2pt/1.34 Arial, sans-serif; }
+.page { height: 265mm; position: relative; break-after: page; padding-bottom: 8mm; }
+.page:last-child { break-after: auto; }
+h1 { font-size: 19pt; margin: 0 0 2mm; color: #102d4c; } h2 { font-size: 11.2pt; margin: 3.5mm 0 1mm; color: #145282; }
+p { margin: 1.2mm 0; } .sub { color: #526478; font-size: 9pt; margin-bottom: 3mm; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0; font-size: 9.2pt; } th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #d7e0e8; padding: 1mm; } th { color: #173b5c; }
+.notice { padding: 2mm 3mm; background: #edf4f9; border-left: 3px solid #2272a6; }
+.footer { position: absolute; bottom: 0; left: 0; right: 0; border-top: 1px solid #d7e0e8; padding-top: 1mm; color: #627386; font-size: 8pt; }
+@media screen { body { background: #dae1e8; } .page { background: white; width: 210mm; height: 297mm; margin: 5mm auto; padding: 14mm 16mm 18mm; box-shadow: 0 1mm 4mm #98a5b4; } .footer { left: 16mm; right: 16mm; bottom: 12mm; } }
+</style></head><body>
+<section class="page">
+<h1>NexusAI - Track A</h1><p class="sub">Review draft | Local talking-head prototype | Measurements from individual runs</p>
+<p class="notice"><b>Status:</b> The prototype is turn-based and is not real-time. The owner reports poor lip sync; the 30-second avatar draft and edited demonstration require review.</p>
+<h2>System and design</h2>
+<p>The local pipeline accepts browser microphone recordings or typed input. Whisper transcribes recordings; the user reviews the text; Qwen 3 1.7B through Ollama produces a reply; Windows speech synthesis generates audio; and MuseTalk 1.5 renders a cached photo avatar. The browser plays a completed video. The working path does not yet support simultaneous listening and speaking, interruption or a natural idle.</p>
+<p>MuseTalk uses FP16 with CPU checkpoint loading and a persistent worker. This reduced GPU reservation relative to an earlier loader on the tested machine. Final frames matched the reference loader on two three-second test clips with one avatar; that is not a general quality guarantee. Hardware: RTX 5060 Laptop GPU, 8 GB VRAM.</p>
+<h2>Observed execution</h2>
+<table><tr><th>Evidence</th><th>Observed result and scope</th></tr>
+<tr><td>Personal recorded audio to avatar</td><td>205.69 s total, including 24.41 s transcription. One HTTP test; not a physical-microphone or browser recording.</td></tr>
+<tr><td>30-second avatar draft</td><td>750 frames at 25 FPS playback, 842 × 1264; audio and video both 30.0 s. Timestamps alone do not demonstrate lip sync.</td></tr>
+<tr><td>Progressive-frame experiment</td><td>Four prerecorded 500 ms chunks yielded 50 ordered JPEG frames via WebSocket. First frame 11.13 s, completion 55.14 s, excluding startup. The page has no synchronized audio; not real-time.</td></tr></table>
+<p>The 30-second photo reference and speech belong to the owner. The image retains its original watermark. The generated mouth movement has not been accepted as good quality.</p>
+<div class="footer">NexusAI | Draft - not a claim of assignment completion <span style="float:right">1 / 2</span></div>
+</section>
+<section class="page">
+<h2>Evaluation and limitations</h2>
+<p>Original SyncNet v2 was validated against its published example, then applied to a manually prepared fixed 224 × 224 face crop of the 30-second draft. The result was LSE-style distance 8.581, confidence 2.882 and best offset -2 frames. Manual cropping and a static portrait limit comparison with tracked-face benchmarks. A 320 ms delayed-audio control shifted the estimated offset by eight frames. OpenCV YuNet/SFace measured mean cosine 0.808 against a separate reference photo over ten sampled frames; cosine is not a percentage or proof of identity. Neither score overrides the owner's lip-sync assessment.</p>
+<p>An isolated closed-form fit of four output-bias values used eight frames from one recording and five later held-out frames. Held-out latent MSE changed from 0.2228 to 0.1960; GPU-allocation wall time was 0.0257 hours. This is not full model fine-tuning or evidence of visual or lip-sync improvement. Two-second before/after videos exist, but perceptual quality has not been approved. The original checkpoint remains unchanged; the adjustment is not deployed.</p>
+<h2>Three months and eight GPUs</h2>
+<p>First establish a consented, diverse dataset and disjoint evaluation splits, with synchronized audio and video. Then build context-aware chunking, timestamped output, bounded backpressure and interruption; measure each latency component and failure mode. Use the GPUs for parallel data preparation, training, distillation and controlled quality regressions, then evaluate hardware-compatible deployment acceleration. In parallel, add identity/quality monitoring, privacy controls and session isolation. Under 600 ms end-to-end remains a target, not an observed result.</p>
+<h2>References, disclosure and open items</h2>
+<p>Reviewed published Tavus CVI and Nuance Labs descriptions; their interactive demos were not personally tested. Third-party components include MuseTalk 1.5 and its dependencies, Whisper, Ollama/Qwen 3, PyTorch, FFmpeg, Windows speech synthesis, SyncNet and OpenCV models. AI coding assistance was used. Model and dataset licenses require review before distribution.</p>
+<p>Outstanding: owner approval of output, a recorded live interaction, proven improvement in final video quality, sustained streaming, idle and interruption, portable clean-machine setup, and a public repository. Personal media and model weights are excluded from the local source draft.</p>
+<div class="footer">NexusAI | Review draft - metrics are provisional <span style="float:right">2 / 2</span></div>
+</section></body></html>
