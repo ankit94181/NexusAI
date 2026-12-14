@@ -13,3 +13,7 @@ To compare consistently, each generated frame was cropped using the same baselin
 These three-second fixed-crop measurements are unstable and extremely limited: the 13-frame estimates approach the 15-frame search boundary. They do not prove which variant looks or synchronizes better, and are not directly comparable to full-video tracked-face benchmarks. The baseline scores slightly better by distance/confidence on this sample, but no quality improvement has been established. No variant was deployed and human visual review remains necessary.
 
 The unmodified models, earlier clips, existing avatar cache and production scripts remain unchanged. A comparison video and scoring inputs were created separately. No GPU inference was run for this comparison.
+
+## Owner review
+
+The owner reviewed the three-way comparison and preferred the baseline (zero shift). The baseline remains selected; this preference does not imply that its lip-sync issue is resolved.
