@@ -24,13 +24,13 @@ The tested machine is Windows with an NVIDIA RTX 5060 Laptop GPU (8 GB), CUDA-en
 
 ## Privacy and output
 
-Conversation history and generated audio/video are saved locally under the project. Identity photos and recordings are personal data; review and exclude them, model weights, caches, virtual environments, generated outputs, and credentials before sharing a repository. The project has not yet been packaged or audited for public release.
+Conversation history and generated audio/video are saved locally under the project. Identity photos and recordings are personal data; review and exclude them, model weights, caches, virtual environments, generated outputs, and credentials before sharing a repository. This curated source package excludes personal media and model weights. It has not been independently security-audited or verified on a clean machine.
 
 ## Validation status
 
 One measured end-to-end example took about 91 seconds; timing varies significantly. A separate experimental two-window chunked-audio test emitted 50 ordered frames, with the first at 16.06 seconds and completion at 68.78 seconds after stream start. Input blocked while a window was rendered. It is not integrated with the browser and does not demonstrate sustained real-time streaming. Playback at 25 FPS does not mean generation at 25 FPS.
 
-The submitted-person photo and speech were confirmed by the user, but the user rejected the current lip-sync quality. Required training/fine-tuning evidence, standard LSE-C/LSE-D, identity similarity, natural idle, and a final quality-approved 30-second output are outstanding. See `docs/TRACK_A_WRITEUP_DRAFT.md` for the current draft and known gaps.
+The submitted-person photo and speech were confirmed by the user, but the user rejected the current lip-sync quality. A small output-bias fit and provisional SyncNet and identity measurements are documented, but visual improvement is unproven. Standard tracked-face evaluation, natural idle, real-time streaming, and a satisfactory lip-synced 30-second output remain outstanding. See `docs/TRACK_A_WRITEUP_DRAFT.md` for the current draft and known gaps.
 
 ## Attribution
 
