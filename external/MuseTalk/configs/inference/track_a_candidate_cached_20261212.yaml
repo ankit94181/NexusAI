@@ -1,0 +1,6 @@
+track_a_candidate_20261212:
+  preparation: false
+  bbox_shift: 0
+  video_path: E:/NexusAI/outputs/track_a_candidate_20261212/identity_frames
+  audio_clips:
+    audio_0: E:/NexusAI/outputs/track_a_candidate_20261212/candidate_30s_exact.wav

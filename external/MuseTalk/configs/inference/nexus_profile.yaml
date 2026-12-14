@@ -1,0 +1,6 @@
+nexus_avatar:
+  preparation: False
+  bbox_shift: 0
+  video_path: "data/video/nexus_test.mp4"
+  audio_clips:
+    audio_0: "data/audio/nexus_test.wav"

@@ -1,0 +1,6 @@
+nexus_photo_detail_20261213:
+  preparation: false
+  bbox_shift: 0
+  video_path: E:/NexusAI/outputs/photo_avatar_detail_20261213/identity_frames
+  audio_clips:
+    audio_0: E:/NexusAI/outputs/photo_avatar_20261213/speech_3s.wav

@@ -1,0 +1,26 @@
+﻿# Private and generated data, model assets, environments, and local caches
+.venv/
+__pycache__/
+*.pyc
+assets/identity_photos/
+outputs/
+data/
+models/
+external/MuseTalk/data/
+external/MuseTalk/models/
+external/MuseTalk/results/
+evaluation/.venv*/
+evaluation/syncnet_python/
+evaluation/Wav2Lip/
+evaluation/inputs/
+evaluation/syncnet_runs/
+*.wav
+*.mp4
+*.npz
+*.pth
+*.pt
+*.onnx
+*.model
+*.sqlite3
+*.lock
+*.bak
